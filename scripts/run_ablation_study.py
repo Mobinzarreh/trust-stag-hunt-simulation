@@ -129,7 +129,7 @@ def run_all(partners, num_runs, out_dir, overwrite, n_jobs):
                 n_jobs=n_jobs,
                 overwrite=overwrite,
             )
-            # Analyse what is on disk so fresh and cached runs are parsed the same way
+            # Analyze what is on disk so fresh and cached runs are parsed the same way
             df1, df2 = (pd.read_csv(mc.results_dir / f"{p}_{a}.csv") for a in ("agent1", "agent2"))
             for df in (df1, df2):
                 if df["run_id"].nunique() != num_runs or df["meta_base_seed"].iloc[0] != MC_BASE_SEED:

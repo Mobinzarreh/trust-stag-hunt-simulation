@@ -113,7 +113,7 @@ def run_sweep(variants, partners, num_runs, out_dir, overwrite, n_jobs):
                 n_jobs=n_jobs,
                 overwrite=overwrite,
             )
-            # Analyse what is on disk so fresh and cached runs are parsed the same way
+            # Analyze what is on disk so fresh and cached runs are parsed the same way
             dfs = tuple(pd.read_csv(mc.results_dir / f"{p}_{a}.csv") for a in ("agent1", "agent2"))
             for df in dfs:
                 if df["run_id"].nunique() != num_runs or df["meta_base_seed"].iloc[0] != MC_BASE_SEED:

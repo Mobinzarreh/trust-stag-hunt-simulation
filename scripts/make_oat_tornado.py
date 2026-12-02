@@ -160,7 +160,7 @@ def make_gap_figure(args):
             flip = -float(gap0[partner])
             if abs(flip) <= GAP_LIM:
                 ax.axvline(flip, color=FLIP, linewidth=1.0, linestyle=(0, (3, 2)), zorder=5)
-            else:  # off the common axis: an arrow at the edge, labelled, so the panel explains itself
+            else:  # off the common axis: an arrow at the edge, labeled, so the panel explains itself
                 xa = np.sign(flip) * GAP_LIM
                 ax.annotate("reversal at " + f"{flip:+.1f}".replace("-", "−"), xy=(xa, len(params) - 0.45),
                             xytext=(xa - np.sign(flip) * 1.1, len(params) - 0.45), color=FLIP, fontsize=GAP_FS,

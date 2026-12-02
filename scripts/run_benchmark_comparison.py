@@ -144,7 +144,7 @@ def run_all(partners, num_runs, out_dir, overwrite, n_jobs):
                 n_jobs=n_jobs,
                 overwrite=overwrite,
             )
-            # Always analyse what is on disk. pandas' default CSV float parser can be 1 ulp off the
+            # Always analyze what is on disk. pandas' default CSV float parser can be 1 ulp off the
             # in-memory value, so mixing fresh and cached frames would break the identity checks.
             df1, df2 = (pd.read_csv(mc.results_dir / f"{p}_{a}.csv") for a in ("agent1", "agent2"))
             # MonteCarloManager loads cached CSVs without checking how they were made

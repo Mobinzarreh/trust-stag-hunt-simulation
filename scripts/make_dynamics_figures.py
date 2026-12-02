@@ -50,7 +50,7 @@ from trust_bayesian_agent_comparison.partners.registry import partner_factory
 
 BENCH = RESULTS_DIR / "benchmarks"
 PANEL_RUNS = RESULTS_DIR / "metric_panel" / "runs" / "current"
-# agent -> (label, colour, line style, line width, IQR band)
+# agent -> (label, color, line style, line width, IQR band)
 AGENTS = {
     "trust": ("TS", "#2E86AB", "-", 2.4, True),
     "disc": ("Disc", "#A23B72", "--", 2.0, True),
@@ -75,7 +75,7 @@ TABLE4 = {
     "StrategicCheater": (330.8, 321.9, 316.4, 303.7), "ExpectationViolation": (289.0, 269.5, 261.3, 260.8),
     "DistrustLock": (272.1, 283.4, 285.4, 265.7),
 }
-# outcome code -> (label, colour); stacked from the bottom of each strip in this order
+# outcome code -> (label, color); stacked from the bottom of each strip in this order
 OUTCOMES = [("Successful collaboration", "#28A745"), ("Failed collaboration", "#DC3545"),
             ("Positive surprise", "#ADB5BD"), ("Mutual independence", "#4A90D9")]
 THRESH_C, SHADE_C = "#C73E1D", "#EFEDE6"
@@ -253,7 +253,7 @@ def make(kind, out_dir):
 C_FS = 9
 C_AGENTS = {"trust": ("TS", "#2E86AB", "-", 1.8), "disc": ("Disc", "#A23B72", "--", 1.5)}
 C_NAMES = {"trust": "TS: trust-sensitive agent", "disc": "Disc: discounted Bayesian agent"}
-# outcome code -> (label, colour); colourblind-checked (all-pairs CVD dE 8.3, normal-vision floor 15.5), replacing the
+# outcome code -> (label, color); colorblind-checked (all-pairs CVD dE 8.3, normal-vision floor 15.5), replacing the
 # red/green pair of OUTCOMES (dE 3.5 under deuteranopia). Stacked from the bottom in this order, so failed
 # collaboration sits on the baseline of every strip.
 C_OUTC = {1: ("Failed collaboration", "#E1702A"), 0: ("Successful collaboration", "#1A7F5E"),

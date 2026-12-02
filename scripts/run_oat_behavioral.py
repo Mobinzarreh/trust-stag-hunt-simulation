@@ -206,7 +206,7 @@ def holm(p: np.ndarray) -> np.ndarray:
     return out
 
 
-def analyse(df: pd.DataFrame):
+def analyze(df: pd.DataFrame):
     keys = list(variants())
     lev = []
     for (a, v, p), g in df.groupby(["agent", "variant", "partner"]):
@@ -417,7 +417,7 @@ def main():
     df = with_default_benchmarks(simulate(args.overwrite, args.n_jobs))
     checks = verify(df)
     print("\n".join(checks))
-    levels, effects, con = analyse(df)
+    levels, effects, con = analyze(df)
     mm, mm_check = matched_memory(levels)
     checks.append(mm_check)
     print(mm_check)
